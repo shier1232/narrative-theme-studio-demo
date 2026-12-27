@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>叙境工作台 · 场景预览</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 8 12 3l9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8M7 6l10 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 5 9-5M12 12v9"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"><svg><use href="#i-mark"/></svg></span><span>叙境工作台</span></div>
+    <span class="divider"></span><span class="top-label">交互场景设计</span>
+    <div class="top-actions">
+      <span class="live"><i></i>本地预览</span>
+      <button id="undo" class="quiet"><svg><use href="#i-undo"/></svg><span>撤销</span></button>
+      <button id="open-spec" class="outline"><svg><use href="#i-file"/></svg><span>编辑设定</span></button>
+      <button id="open-game" class="primary"><svg><use href="#i-eye"/></svg><span>游玩预览</span></button>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="heading">
+      <div><div class="eyebrow"><span class="tiny-line"></span> SCENE WORKSPACE</div><h1>场景预览</h1></div>
+      <div class="sample-control"><label for="sample">示例作品</label><select id="sample"><option value="ocean">潮汐档案</option><option value="desert">沙海来信</option><option value="orbit">轨道回声</option><option value="custom" hidden>自定义设定</option></select></div>
+    </div>
+    <div class="layout">
+      <section class="main-column">
+        <div class="scene-card">
+          <div id="art" class="art"></div>
+          <div class="scene-top"><span class="scene-chip"><svg><use href="#i-eye"/></svg>场景视图</span><span id="genre" class="genre"></span></div>
+          <div class="scene-title"><div id="chapter" class="chapter"></div><h2 id="scene-title"></h2><div id="premise" class="premise"></div></div>
+          <span class="scene-index" id="scene-index"></span>
+        </div>
+        <section class="panel dialogue">
+          <div class="section-heading"><span class="section-icon"><svg><use href="#i-chat"/></svg></span><h3>对话</h3><span class="section-line"></span></div>
+          <div class="speaker"><span id="avatar" class="avatar">林</span><span id="speaker"></span></div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div id="choices" class="choices"></div>
+        </section>
+        <section class="panel editor-panel">
+          <div class="section-heading"><span class="section-icon"><svg><use href="#i-spark"/></svg></span><h3>局部调整</h3><span class="section-line"></span></div>
+          <form id="edit-form"><label class="sr-only" for="instruction">调整指令</label><input id="instruction" autocomplete="off" placeholder="例如：把生命改为 72"><button class="primary" type="submit">应用 <svg><use href="#i-arrow"/></svg></button></form>
+          <p id="feedback" class="feedback" role="status">支持状态值、布局间距、背包显示和主题调整。</p>
+        </section>
+      </section>
+      <aside class="side-column">
+        <section class="panel status-panel">
+          <div class="section-heading"><span class="section-icon"><svg><use href="#i-pulse"/></svg></span><h3>角色状态</h3></div>
+          <div id="stats" class="stats"></div>
+        </section>
+        <section id="inventory-panel" class="panel inventory-panel">
+          <div class="section-heading"><span class="section-icon"><svg><use href="#i-box"/></svg></span><h3>随身物品</h3><span id="item-count" class="count"></span></div>
+          <div id="inventory" class="inventory"></div>
+        </section>
+        <section class="panel details-panel">
+          <div class="section-heading"><span class="section-icon"><svg><use href="#i-grid"/></svg></span><h3>布局信息</h3></div>
+          <dl><div><dt>主题</dt><dd id="theme-name"></dd></div><div><dt>间距</dt><dd id="density"></dd></div><div><dt>场景数</dt><dd id="scene-count"></dd></div></dl>
+        </section>
+      </aside>
+    </div>
+    <footer><span>叙境工作台</span><span>本地原型 · 场景数据不上传</span></footer>
+  </main>
+  <dialog id="spec-dialog">
+    <form id="spec-form">
+      <div class="dialog-header"><h2>编辑作品设定</h2><button id="close-spec" type="button" class="quiet">关闭</button></div>
+      <p>编辑 JSON 后应用。场景选项的 next 从 0 开始。</p>
+      <label for="spec-input">作品 JSON</label><textarea id="spec-input" spellcheck="false"></textarea>
+      <p id="spec-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="reset-spec" class="outline">载入示例</button><button type="submit" class="primary">生成预览 <svg><use href="#i-arrow"/></svg></button></div>
+    </form>
+  </dialog>
+  <dialog id="game-dialog" class="game-preview">
+    <div id="game-art" class="game-art"></div>
+    <div class="game-shade"></div>
+    <header class="game-hud">
+      <div><span class="game-kicker">故事预览</span><strong id="game-title"></strong></div>
+      <button id="close-game" class="outline" type="button">退出预览</button>
+    </header>
+    <div id="game-stats" class="game-stats"></div>
+    <div id="game-portrait" class="game-portrait"></div>
+    <section class="game-dialogue">
+      <div class="game-chapter" id="game-chapter"></div>
+      <h2 id="game-speaker"></h2>
+      <p id="game-text"></p>
+      <div id="game-choices" class="choices"></div>
+    </section>
+  </dialog>
+  <script src="engine.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body>
+</html>
